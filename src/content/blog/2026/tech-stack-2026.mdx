@@ -1,0 +1,147 @@
+---
+title: このブログを支える技術 2026
+publishDate: "2026-12-01"
+---
+
+import LinkCard from '../../../components/LinkCard.astro';
+
+
+以下の記事を読んで自分も書きたくなったので書いています。
+
+<LinkCard url="https://www.noguchy.me/posts/noguchy-me-tech-stack/" />
+
+このブログ（infixer.net）を支えている技術をまとめておきます。ホスティングをVercelからCloudflareに移し、ドメインもryokatsu.devからinfixer.netに変えたので、構成がかなり変わった1年でした。来年の自分が見返せるように残しておきます。
+
+
+
+ソースコードは公開しているので、気になるところがあればのぞいてみてください。
+
+<LinkCard url="https://github.com/infixer/infixer.net" />
+
+## 全体像
+
+| 領域 | 使っているもの |
+| --- | --- |
+| フレームワーク | Astro 7、MDX |
+| スタイル | Tailwind CSS 4 |
+| ホスティング | Cloudflare Workers |
+| データ | Cloudflare D1、R2、KV、Turso |
+| 認証 | Cloudflare Access |
+| OG画像 | Satori、resvg |
+| コードハイライト | Shiki |
+| 開発環境 | pnpm workspace、TypeScript 7（beta）、oxlint、oxfmt |
+| CI | GitHub Actions、Dependabot |
+
+記事はこれまでどおりMarkdown（MDX）で書いてGitにプッシュしています。記事ページはビルド時に静的なHTMLにして、いいね・お気に入り・フィードのような動的な部分だけをWorkersで動かしています。
+
+## これまでの変遷
+
+2026年にやった大きな変更は次のとおりです。
+
+- 2月：Astro DBでいいね機能を追加
+- 3月：Astro 6にアップデート
+- 4月：Tailwind CSS 4にアップデート
+- 6月：Astro 7にアップデート
+- 7月：VercelからCloudflare Workersに移行し、ドメインをinfixer.netに変更
+- 9月：Astro DBをやめてDrizzleとTursoを直接使う形に変更
+- 10月：Biomeからoxlint・oxfmtに移行、自分用のCLIを追加
+- 11月：記事からスライドを作る機能、フィードを追加、TypeScript 7に移行
+
+## サイト本体
+
+Astro 7の`output: 'server'`で動かしつつ、トップ、記事一覧、記事本文、ポエム、登壇資料などの公開ページは`prerender`でビルド時に生成しています。トップページの右カラムに出しているフィードの最新5件だけは、サーバーアイランド（`server:defer`）で読み込んでいます。ページ自体は静的なまま、投稿した内容をすぐ反映できるので気に入っています。
+
+記事・ポエム・登壇資料・作ったものはContent Collectionsで管理しています。frontmatterのスキーマはZodで定義していて、後述するCLIからも同じスキーマを使うために`@infixer/core`というworkspaceのパッケージに切り出しました。
+
+## 記事を書くための仕組み
+
+記事はMDXで書いています。よく使うのはリンクカードで、`<LinkCard url="..." />`と書くとリンク先のOGPを取ってカードにします。リンク先がこのブログの記事なら、サムネイルには後述するOG画像を使っています。
+
+参照した資料は、frontmatterの`references`に書いておくと記事の最後に一覧が出ます。本文で`<Cite id="..." />`と書けば、その資料への番号付きのリンクになります。仕様の話を書くことが増えたので作りました。
+
+コードのハイライトは、以前はブラウザでPrismを動かしていましたが、10月にビルド時にShikiでハイライトする形に変えました。コピーボタンもShikiのtransformerで差し込んでいます。
+
+記事に載せた画像は自作のremarkプラグインでAstroの画像処理に渡しています。ビルド時にWebPと最大1472pxまでの複数のサイズを作り、`srcset`と`sizes`、幅と高さを出力します。最初の画像だけは遅延読み込みにせず、表示が遅れないようにしています。
+
+## OG画像
+
+記事のOG画像は記事のタイトルからSatoriでSVGを作り、resvgでPNGにしています。Satoriは個人的にとても気に入っているライブラリです。
+
+Vercelのときは`/og/[slug].png`のエンドポイントで作っていましたが、Cloudflare Workersではresvg（ネイティブバイナリ）が動かず、Workerのバンドルにも含められません。そこでビルドの前にNodeのスクリプト（`pnpm og`）で`public/og/`に書き出す形にしました。出力先のパスは前と同じ`/og/<slug>.png`にしたので、ページ側の参照は変えずに済みました。
+
+## フォントとスタイル
+
+スタイルはTailwind CSS 4で書いています。フォントはAstroのFonts APIでNoto Sans JPを読み込んでいます。可変フォントにして、本文・中太・太字で同じファイルを使うようにしました。ただフォントについては、もう少しいい感じにしたい気持ちもあり、今フォントをそもそも自分好みのものを作れたりしないかなと考えていて基礎から勉強中の身です。
+
+
+## ホスティング
+
+7月にVercelからCloudflare Workersに移しました。アダプターを`@astrojs/cloudflare`に変えて、`wrangler deploy`でデプロイしています。ドメインもCloudflareで管理し、infixer.netをCustom Domainとして接続しています。旧ドメインのryokatsu.devはinfixer.netにリダイレクトしています。
+
+とにかくCloudflare Workersは設定が簡単で、本当に気に入っています。
+
+Cloudflare側で使っているものは次のとおりです。
+
+- KV：Astro Sessionsの保存先（お気に入り機能で使用）
+- D1：フィードの本文とリンクカードのキャッシュ
+- R2：フィードに添付した画像
+- Access：フィードの投稿画面のアクセス制限
+
+KV・D1・R2は`wrangler.jsonc`にバインディングを数行書けば使えます。KVはデプロイのときにWranglerが自動で作ってくれるので、自分で作る必要もありませんでした。どれも設定が簡単で非常に助かりました。
+
+最近はCloudflare CLI（cf）なるものも出てきたらしいので試してみたいです。
+
+<LinkCard url="https://developers.cloudflare.com/cf/" />
+
+
+いいねの数だけはTursoに保存していて、Drizzleと`@libsql/client/web`で直接つないでいます。最初はAstro DBで作りましたが、非推奨となったのでこの形式にしています。ただ折角Cloudflareを使っているのでD1にしてみてもいいかもしれません。
+
+<LinkCard url="https://infixer.net/blog/2026/astro-db-like" />
+
+## フィード
+
+11月に、SNSに書くくらいの気軽さで投稿できる「フィード」を追加しました。投稿画面はPWAにしていて、スマホのホーム画面から開いて投稿できます。本文はD1、画像はR2に保存し、投稿画面とAPIはCloudflare Accessで保護したうえで、Worker側でもJWTを検証しています。RSSも出しています。
+
+<LinkCard url="https://infixer.net/blog/2026/feature-feed" />
+
+本当は、日々の日記をCosenseで更新していたり、Webクリップや読んだ本などをまとめていたのですが、Gyazoのセキュリティインシデントがあり、自前でCosenseっぽいものを別のアプリケーションとしてちまちま作っていました。実はほぼできているのですが、一旦据え置きにして日々の日記だけは続けられるようにしたのが背景にあります。
+
+しばらくはWebクリップや読んだ本をまとめておくのにCosenseを使い続けるのですが、どこかで自前のCMSを開発するかもしれません。（AIが。）
+
+## 記事からスライドを作る
+
+これも11月に作った機能です。記事のfrontmatterに`slides`を足すと、`/slides/記事のid`にスライドができます。記事をmdast（Markdownの構文木）にして、段落はスピーカーノートに、リスト・コード・画像・表はスライドに振り分けています。
+
+<LinkCard url="https://infixer.net/blog/2026/blog-to-slides" />
+
+簡単なLTとかはこれで今後使っていこうと思います。
+
+## infixer CLI
+
+記事・ポエム・登壇資料・いいね数をターミナルから見たり管理したりするための自分用のCLIです。pnpm workspaceで`@infixer/core`と`@infixer/cli`の2つのパッケージに分けていて、スキーマや記事のidの算出、検索などはサイトとCLIで同じ関数を使っています。
+
+リポジトリの中で実行するとローカルのファイルを読み、外で実行するとビルド時に静的に生成した`/api/v1/*`のJSONを読みます。どちらでも`--json`の出力は同じ形になるようにしています。
+
+正直これはおまけ機能みたいな感じで有効活用できていないです。ただCLIから叩けるのでAIになんか聞くときにURLを渡さずとも、シェルを実行して正確に情報を取得できるようになったので、ちょっとだけトークンが浮いたような気もします。
+
+## 開発環境
+
+パッケージマネージャーはpnpmです。lintとフォーマットは10月にBiomeからoxlint・oxfmtに移しました。
+
+これは気分かもしれません。Biomeのままでも良かったですが、また気分で乗り換えるかもしれません。
+
+TypeScriptは11月に7（beta）にしました。あわせて`@astrojs/ts-content-mapper`を入れて、`.astro`ファイルも`tsc`で型チェックできるようにしています。TypeScript 7.1以降のcontent mapperという仕組みを使っていて、まだ実験的な機能です。同じタイミングでサイトからOGP画像のコンポーネントとしてReactがあったんですが、Satoriに同梱されているJSXランタイムで変換できることに気づきReact自体を剥がしました。
+
+CIはGitHub Actionsで、lint、型チェック、画像とフィードのテスト、CLIとコンテンツの検証を回しています。依存関係はDependabotのPRで更新しています。
+
+## AIとの開発
+
+今年はClaude Codeに書いてもらう場面がかなり増えました。いいね機能のAPI、CLI、スライド、フィードなど、今年追加した機能の多くはClaude Codeと一緒に作っています。CLIやスライド、フィードの設計は`docs/`にMarkdownで残しています。
+
+## 来年以降のロードマップ
+
+- いいねの数の管理をTursoからD1に寄せたい
+- TypeScript 7もcontent mapperもまだbeta・実験的な機能なので、正式版が出たら追従する
+- UIをカッコよくしたい。View Transition APIとか使いたい
+- 自作フォントを作ってそいつをサイト全体で使うようにしたい
+- Cosense代替機能としてのオレオレCMSを導入したい

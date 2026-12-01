@@ -3,8 +3,9 @@ import { env } from 'cloudflare:workers';
 import { deletePost, getPost, updatePost } from '../../../../../lib/diary/db';
 import { json } from '../../../../../lib/diary/http';
 import { parsePostInput } from '../../../../../lib/diary/input';
+import { purgeMediaCache } from '../../../../../lib/diary/media-cache';
 
-export const PUT: APIRoute = async ({ params, request }) => {
+export const PUT: APIRoute = async ({ params, request, url }) => {
   const id = params.id ?? '';
   const before = await getPost(id);
   if (!before) return json({ error: '投稿が見つかりません' }, 404);
@@ -14,22 +15,27 @@ export const PUT: APIRoute = async ({ params, request }) => {
 
   await updatePost(id, input.value);
 
-  // 外した画像は R2 からも消す
+  // 外した画像は R2 とエッジキャッシュからも消す
   const kept = new Set(input.value.images.map((image) => image.key));
   const removed = before.images
     .map((image) => image.key)
     .filter((key) => !kept.has(key));
-  if (removed.length > 0) await env.DIARY_MEDIA.delete(removed);
+  if (removed.length > 0) {
+    await env.DIARY_MEDIA.delete(removed);
+    await purgeMediaCache(url.origin, removed);
+  }
 
   return json({ post: await getPost(id) });
 };
 
-export const DELETE: APIRoute = async ({ params }) => {
+export const DELETE: APIRoute = async ({ params, url }) => {
   const post = await deletePost(params.id ?? '');
   if (!post) return json({ error: '投稿が見つかりません' }, 404);
 
   if (post.images.length > 0) {
-    await env.DIARY_MEDIA.delete(post.images.map((image) => image.key));
+    const keys = post.images.map((image) => image.key);
+    await env.DIARY_MEDIA.delete(keys);
+    await purgeMediaCache(url.origin, keys);
   }
   return json({ ok: true });
 };

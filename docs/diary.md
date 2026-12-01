@@ -90,7 +90,7 @@ link_previews (url, title, description, image, site_name, favicon_url, fetched_a
 | `GET /feed` | タイムライン（20 件ずつ。`?before=<published_at>` で前のページ） |
 | `GET /feed/<id>` | 1 投稿 |
 | `GET /diary`・`/diary/<id>` | `/feed` へ 301 リダイレクト（名前を変える前のリンク用） |
-| `GET /media/<key>` | R2 の画像を配信（`immutable` で長期キャッシュ） |
+| `GET /media/<key>` | R2 の画像を配信。エッジ（Cache API）に 1 日、ブラウザに 1 年（`immutable`）キャッシュする。画像を消したときは、そのデータセンターのエッジキャッシュも消す |
 | `GET /admin/diary` | 投稿画面と最近の投稿（編集・削除） |
 | `GET /admin/diary/<id>/edit` | 編集画面 |
 | `GET /admin/diary/link-card?url=` | OGP を取得し、カードの HTML 断片を返す（Astro の partial） |

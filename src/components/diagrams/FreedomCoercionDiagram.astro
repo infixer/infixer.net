@@ -1,0 +1,34 @@
+---
+// 『中動態の世界』の「ときおり、自由に近づき、ときおり、強制に近づく」を、SNSの区切りに引きつけて整理した図
+import Figure from './Figure.astro';
+
+const end =
+  'shrink-0 rounded-md border-2 border-dashed border-neutral-400 px-3 py-2 text-center text-sm text-neutral-600 dark:border-neutral-500 dark:text-neutral-300';
+const note =
+  'flex flex-col gap-1 rounded-md border border-neutral-200 bg-white p-3 text-sm leading-6 text-neutral-700 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-300';
+---
+
+<Figure caption="図3　自由と強制のあいだ。区切りのつくり方は、どちらに近づきやすいかに関わる（國分の議論をもとにした筆者の整理）">
+  <div class="flex flex-col gap-4">
+    <div class="flex items-center gap-2">
+      <span class={end}>完全な自由<br /><span class="text-xs">（なれない）</span></span>
+      <span class="relative flex h-10 min-w-0 flex-1 items-center justify-center">
+        <span aria-hidden="true" class="absolute inset-x-0 top-1/2 h-0.5 -translate-y-1/2 bg-neutral-300 dark:bg-neutral-600"></span>
+        <span class="relative rounded-full bg-sky-600 px-3 py-1 text-center text-xs font-bold text-white dark:bg-sky-400 dark:text-neutral-900">
+          中動態を生きる私たち
+        </span>
+      </span>
+      <span class={end}>完全な強制<br /><span class="text-xs">（陥らない）</span></span>
+    </div>
+    <div class="grid gap-3 sm:grid-cols-2">
+      <div class={note}>
+        <span class="font-bold text-neutral-900 dark:text-neutral-50"><span aria-hidden="true">← </span>自由に近づく</span>
+        <span>区切りがある。どこまで読んだかが分かる。あとで読む場所に残せる</span>
+      </div>
+      <div class={note}>
+        <span class="font-bold text-neutral-900 dark:text-neutral-50">強制に近づく<span aria-hidden="true"> →</span></span>
+        <span>続けるかを考えるきっかけがない。閉じたら、いま見つけたものを見失う</span>
+      </div>
+    </div>
+  </div>
+</Figure>

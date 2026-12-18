@@ -1,0 +1,51 @@
+---
+// 無限スクロール・「もっと見る」・ページ送りで、区切りがどこにあるかの比較
+import Figure from './Figure.astro';
+
+const card =
+  'flex flex-col gap-3 rounded-md border border-neutral-200 bg-white p-4 dark:border-neutral-700 dark:bg-neutral-900';
+const label = 'text-sm font-bold text-neutral-900 dark:text-neutral-50';
+const screen =
+  'relative flex h-44 flex-col gap-2 overflow-hidden rounded-md border border-neutral-300 p-2 dark:border-neutral-600';
+const item = 'h-6 shrink-0 rounded bg-neutral-200 dark:bg-neutral-700';
+const boundary =
+  'shrink-0 rounded border-2 border-sky-600 px-2 py-1 text-center text-xs font-bold text-sky-800 dark:border-sky-400 dark:text-sky-200';
+const desc = 'text-sm leading-6 text-neutral-700 dark:text-neutral-300';
+---
+
+<Figure caption="図2　同じSNSでも、続きの出し方によって区切りの位置が変わる">
+  <div class="grid gap-4 sm:grid-cols-3">
+    <div class={card}>
+      <span class={label}>無限スクロール</span>
+      <div class={screen}>
+        {Array.from({ length: 6 }, () => <span class={item} />)}
+        <span class="pointer-events-none absolute inset-x-0 bottom-0 flex h-16 items-end justify-center bg-gradient-to-b from-transparent to-white pb-1 text-xs text-neutral-600 dark:to-neutral-900 dark:text-neutral-300">
+          末尾に近づくと自動で追加
+        </span>
+      </div>
+      <span class={desc}>いま読んでいる記事の残りと次のN件が、同じ指の動きでつながっている</span>
+    </div>
+    <div class={card}>
+      <span class={label}>「もっと見る」</span>
+      <div class={screen}>
+        {Array.from({ length: 3 }, () => <span class={item} />)}
+        <span class={boundary}>記事をさらにN件表示</span>
+      </div>
+      <span class={desc}>続きを出すかどうかを考える区切りがある</span>
+    </div>
+    <div class={card}>
+      <span class={label}>ページ送り</span>
+      <div class={screen}>
+        {Array.from({ length: 3 }, () => <span class={item} />)}
+        <span class:list={[boundary, 'flex items-center justify-center gap-2']}>
+          <span aria-hidden="true">‹</span>
+          <span class="rounded bg-sky-600 px-1.5 text-white dark:bg-sky-400 dark:text-neutral-900">1</span>
+          <span>2</span>
+          <span>3</span>
+          <span aria-hidden="true">›</span>
+        </span>
+      </div>
+      <span class={desc}>ページ単位で、どこまで読んだかが見える</span>
+    </div>
+  </div>
+</Figure>

@@ -20,7 +20,7 @@ const poemsCollection = defineCollection({
   schema: poemSchema,
 });
 
-// 登壇資料と作ったもの。出典: https://scrapbox.io/ryokatsu/%E6%88%90%E6%9E%9C%E7%89%A9
+// 登壇資料と作ったもの。出典: https://infixer.link/%E6%88%90%E6%9E%9C%E7%89%A9
 // file() は id 順に並べ替えるので、YAML の並び順を order として持たせる
 const talksCollection = defineCollection({
   loader: file('src/content/talks.yaml', { parser: parseOrderedYaml }),

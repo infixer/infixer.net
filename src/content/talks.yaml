@@ -7,7 +7,7 @@
   scope: external
 - id: "2024-07-31"
   title: ChatGPTだけでESLintのプラグインを作ってみた powered by OpenAI
-  url: https://scrapbox.io/ryokatsu/ChatGPT%E3%81%A0%E3%81%91%E3%81%A7ESLint%E3%81%AE%E3%83%97%E3%83%A9%E3%82%B0%E3%82%A4%E3%83%B3%E3%82%92%E4%BD%9C%E3%81%A3%E3%81%A6%E3%81%BF%E3%81%9F%20powered%20by%20OpenAI
+  url: https://infixer.link/ChatGPT%E3%81%A0%E3%81%91%E3%81%A7ESLint%E3%81%AE%E3%83%97%E3%83%A9%E3%82%B0%E3%82%A4%E3%83%B3%E3%82%92%E4%BD%9C%E3%81%A3%E3%81%A6%E3%81%BF%E3%81%9F%20powered%20by%20OpenAI
   date: "2024-07-31"
   event: "[フロントエンド]月1LT会"
   scope: internal
@@ -19,31 +19,31 @@
   scope: external
 - id: "2024-09-25"
   title: Cosenseではじめる雑な日報
-  url: https://scrapbox.io/ryokatsu/Cosense%E3%81%A7%E3%81%AF%E3%81%98%E3%82%81%E3%82%8B%E9%9B%91%E3%81%AA%E6%97%A5%E5%A0%B1
+  url: https://infixer.link/Cosense%E3%81%A7%E3%81%AF%E3%81%98%E3%82%81%E3%82%8B%E9%9B%91%E3%81%AA%E6%97%A5%E5%A0%B1
   date: "2024-09-25"
   event: 社内LT会
   scope: internal
 - id: "2025-01-21"
   title: remedaのpipeを使ってデータフローをリファクタリングした話
-  url: https://scrapbox.io/ryokatsu/remeda%E3%81%AEpipe%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%A6%E3%83%87%E3%83%BC%E3%82%BF%E3%83%95%E3%83%AD%E3%83%BC%E3%82%92%E3%83%AA%E3%83%95%E3%82%A1%E3%82%AF%E3%82%BF%E3%83%AA%E3%83%B3%E3%82%B0%E3%81%97%E3%81%9F%E8%A9%B1
+  url: https://infixer.link/remeda%E3%81%AEpipe%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%A6%E3%83%87%E3%83%BC%E3%82%BF%E3%83%95%E3%83%AD%E3%83%BC%E3%82%92%E3%83%AA%E3%83%95%E3%82%A1%E3%82%AF%E3%82%BF%E3%83%AA%E3%83%B3%E3%82%B0%E3%81%97%E3%81%9F%E8%A9%B1
   date: "2025-01-21"
   event: TechTrain x ゆめみ ここを意識してほしい！リファクタリング勉強会
   scope: external
 - id: "2025-01-30"
   title: CSSのif構文は夢を見るか
-  url: https://scrapbox.io/ryokatsu/CSS%E3%81%AEif%E6%A7%8B%E6%96%87%E3%81%AF%E5%A4%A2%E3%82%92%E8%A6%8B%E3%82%8B%E3%81%8B
+  url: https://infixer.link/CSS%E3%81%AEif%E6%A7%8B%E6%96%87%E3%81%AF%E5%A4%A2%E3%82%92%E8%A6%8B%E3%82%8B%E3%81%8B
   date: "2025-01-30"
   event: "[フロントエンド]月1LT会"
   scope: internal
 - id: "2025-05-14"
   title: 世界はモード切り替えで出来ている
-  url: https://scrapbox.io/ryokatsu/%E4%B8%96%E7%95%8C%E3%81%AF%E3%83%A2%E3%83%BC%E3%83%89%E5%88%87%E3%82%8A%E6%9B%BF%E3%81%88%E3%81%A7%E5%87%BA%E6%9D%A5%E3%81%A6%E3%81%84%E3%82%8B
+  url: https://infixer.link/%E4%B8%96%E7%95%8C%E3%81%AF%E3%83%A2%E3%83%BC%E3%83%89%E5%88%87%E3%82%8A%E6%9B%BF%E3%81%88%E3%81%A7%E5%87%BA%E6%9D%A5%E3%81%A6%E3%81%84%E3%82%8B
   date: "2025-05-14"
   event: "[フロントエンド]月1LT会"
   scope: internal
 - id: "2025-06-24"
   title: Obsidianで挫折した人がCosenseで日報を書き続けて1年が経った話
-  url: https://scrapbox.io/ryokatsu/Obsidian%E3%81%A7%E6%8C%AB%E6%8A%98%E3%81%97%E3%81%9F%E4%BA%BA%E3%81%8CCosense%E3%81%A7%E6%97%A5%E5%A0%B1%E3%82%92%E6%9B%B8%E3%81%8D%E7%B6%9A%E3%81%91%E3%81%A61%E5%B9%B4%E3%81%8C%E7%B5%8C%E3%81%A3%E3%81%9F%E8%A9%B1
+  url: https://infixer.link/Obsidian%E3%81%A7%E6%8C%AB%E6%8A%98%E3%81%97%E3%81%9F%E4%BA%BA%E3%81%8CCosense%E3%81%A7%E6%97%A5%E5%A0%B1%E3%82%92%E6%9B%B8%E3%81%8D%E7%B6%9A%E3%81%91%E3%81%A61%E5%B9%B4%E3%81%8C%E7%B5%8C%E3%81%A3%E3%81%9F%E8%A9%B1
   date: "2025-06-24"
   event: 社内なんでもLT
   scope: internal
@@ -94,4 +94,10 @@
   url: https://speakerdeck.com/ryokatsuse/web-haptics-api-o-kataritai
   date: "2026-09-17"
   event: "Web UI 実装勉強会 #4"
+  scope: external
+- id: "2026-12-05"
+  title: ダイアログのフォーカスアルゴリズムを見てみよう
+  url: https://fec-tokyo-2026-slide.infixer.workers.dev/1
+  date: "2026-12-05"
+  event: フロントエンドカンファレンス東京2026
   scope: external

@@ -1,0 +1,39 @@
+---
+// 能動態と中動態の違い（主語が過程の外にいるか、内にいるか）
+import Figure from './Figure.astro';
+
+const card =
+  'flex flex-col gap-3 rounded-md border border-neutral-200 bg-white p-4 dark:border-neutral-700 dark:bg-neutral-900';
+const label = 'text-sm font-bold text-neutral-900 dark:text-neutral-50';
+const subject =
+  'rounded-md bg-neutral-800 px-3 py-1 text-sm font-bold text-white dark:bg-neutral-100 dark:text-neutral-900';
+const process =
+  'border-2 border-dashed border-sky-600 text-sm text-sky-800 dark:border-sky-400 dark:text-sky-200';
+const desc = 'text-sm leading-6 text-neutral-700 dark:text-neutral-300';
+---
+
+<Figure caption="図1　「する／される」ではなく、主語が過程の外にいるか、内にいるかで分ける">
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div class={card}>
+      <span class={label}>能動態</span>
+      <div class="flex min-h-24 items-center justify-center gap-2">
+        <span class={subject}>主語</span>
+        <svg aria-hidden="true" viewBox="0 0 40 12" class="h-3 w-10 text-neutral-500 dark:text-neutral-400">
+          <path d="M0 6h36M31 1.5l5 4.5-5 4.5" fill="none" stroke="currentColor" stroke-width="1.5" />
+        </svg>
+        <span class:list={[process, 'rounded-md px-4 py-3']}>過程</span>
+      </div>
+      <span class={desc}>過程は主語から出て、主語の外で完結する</span>
+    </div>
+    <div class={card}>
+      <span class={label}>中動態</span>
+      <div class="flex min-h-24 items-center justify-center">
+        <span class:list={[process, 'flex flex-col items-center gap-1 rounded-full px-8 py-3']}>
+          <span>過程</span>
+          <span class={subject}>主語</span>
+        </span>
+      </div>
+      <span class={desc}>主語は過程の内にいて、過程のなかで自分も変わっていく（例：眠る）</span>
+    </div>
+  </div>
+</Figure>

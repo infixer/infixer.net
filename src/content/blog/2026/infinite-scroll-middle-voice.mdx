@@ -1,0 +1,141 @@
+---
+title: "中動態から考える無限スクロール"
+publishDate: "2026-12-20"
+references:
+  - id: kokubun-inside-outside
+    title: "國分功一郎「『する/される』から『内/外』へ」"
+    url: "https://webview.isho.jp/journal/detail/abs/10.11477/mf.1689101330"
+    description: "バンヴェニストの中動態の定義（主語が過程の内にあるか外にあるか）を扱った連載回"
+  - id: kokubun-interview
+    title: "國分功一郎の著者インタビュー"
+    url: "https://bunshun.jp/articles/-/2461"
+    description: "『中動態の世界』の著者インタビュー。依存症と意志の話"
+  - id: defeat-the-feed
+    title: "Defeat the feed: evaluating interface designs to support users in managing their social media use"
+    url: "https://www.eelcoherder.com/images/publications/2024/ht2024_defeat_the_feed.pdf#page=8"
+    description: "SNSで、無限スクロールの代わりになる「もっと見る」とページ送りのページ案について聞いたインタビュー調査"
+  - id: singer
+    title: "Judy Singer「Neurodiversity: Definition and Discussion」（Reflections on the Neurodiversity Paradigm）"
+    url: "https://neurodiversity2.blogspot.com/p/what.html"
+    description: "1998年の卒業論文でこの言葉を理論化したJudy Singer本人による定義と解説"
+  - id: kumagaya
+    title: "熊谷晋一郎「自立は、依存先を増やすこと　希望は、絶望を分かち合うこと」"
+    url: "https://www.tokyo-jinken.or.jp/site/tokyojinken/tj-56-interview.html"
+    description: "依存先と自立についてのインタビュー"
+  - id: coga-go-back
+    title: "W3C COGA「Let Users Go Back」"
+    url: "https://www.w3.org/TR/coga-usable/#let-users-go-back-pattern"
+    description: "認知や学習に障害のある人に向けたガイダンスの、元の場所に戻れるようにするパターン"
+  - id: instagram-caught-up
+    title: "TechCrunch「Instagram says ‘you’re all caught up’ in first time-well-spent feature」（2018）"
+    url: "https://techcrunch.com/2018/05/21/scroll-responsibly/"
+    description: "過去48時間の新しい投稿を見終えたことを知らせる「You’re All Caught Up」の紹介"
+  - id: mastodon-markers
+    title: "Mastodon documentation「markers API methods」"
+    url: "https://docs.joinmastodon.org/methods/markers"
+    description: "ホームタイムラインのどこまで読んだかを、セッションやアプリ、端末をまたいで残すためのAPI"
+  - id: rixen
+    title: "Rixen et al., “The Loop and Reasons to Break It”（2023）"
+    url: "https://www.uni-ulm.de/fileadmin/website_uni_ulm/iui.inst.100/1-hci/hci-paper/2023/4-TheLoopAndHowToBreakIT.pdf"
+    description: "SNSを閉じる理由を46人に1週間記録してもらったフィールド調査"
+  - id: x-following-ranked
+    title: "Social Media Today「X Now Algorithmically Ranks Posts in Following Feed」（2025）"
+    url: "https://www.socialmediatoday.com/news/x-formerly-twitter-sorts-following-feed-algorithm-ai-grok/806617"
+    description: "Xの「フォロー中」タブもGrokによるおすすめ順が標準になった"
+  - id: instagram-suggested
+    title: "TechCrunch「Instagram finds new ad space at the end of your feed with launch of ‘Suggested Posts’ feature」（2020）"
+    url: "https://techcrunch.com/2020/08/19/instagram-finds-new-ad-space-at-the-end-of-your-feed-with-launch-of-suggested-posts-feature"
+    description: "「You’re All Caught Up」のあとに、おすすめ投稿と広告を表示するようにした変更"
+  - id: wcag-focus-order
+    title: "W3C「2.4.3 Focus Order」の解説"
+    url: "https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html"
+  - id: involving-users
+    title: "W3C WAI「Involving Users in Web Projects」"
+    url: "https://www.w3.org/WAI/planning/involving-users/"
+  - id: kokubun-research
+    title: "國分功一郎による『中動態の世界』の紹介（東京大学 UTokyo BiblioPlaza）"
+    url: "https://www.u-tokyo.ac.jp/biblioplaza/ja/F_00120.html"
+    description: "意志の概念を批判したうえで、責任の概念を肯定することを研究課題に挙げている"
+  - id: sekinin
+    title: "國分功一郎・熊谷晋一郎『〈責任〉の生成――中動態と当事者研究』"
+    url: "https://www.eaa.c.u-tokyo.ac.jp/publications/sekinin-no-seisei/"
+---
+
+import Cite from '../../../components/Cite.astro';
+import LinkCard from '../../../components/LinkCard.astro';
+import VoiceDiagram from '../../../components/diagrams/VoiceDiagram.astro';
+import FeedBoundaryDiagram from '../../../components/diagrams/FeedBoundaryDiagram.astro';
+import FreedomCoercionDiagram from '../../../components/diagrams/FreedomCoercionDiagram.astro';
+import FeedImplementationDiagram from '../../../components/diagrams/FeedImplementationDiagram.astro';
+
+この記事は [インクルーシブデザイン Advent Calendar 2026](https://adventar.org/calendars/12929) 20日目の記事です。
+
+昼休み、「なにか新しい情報ないかな」くらいの気持ちでSNSを開く。気になる投稿を見つけて読み、一覧に戻ると、その下にまた別の投稿が見える。少し指を動かすと、その先にも投稿が並ぶ。気がつくと、昼休みの残りはほとんどない。
+
+こういうとき、「少しだけのつもりだったのに。またやめられなかった」と自分を責めることがあります。でも、SNSを作る側つまりプラットフォーム側にから考えてみると、「一覧の末尾に近づいたら次のN件を表示する」は、ただの仕様のひとつです。変えようと思えば変えられます。次のN件まで自動で出すようにしたら、読むのをひと区切りできる場所は、ページのどこになるのでしょうか。
+
+このモヤモヤを考えるのに、最近読んだ國分功一郎（以下、國分）の『中動態の世界』がヒントになりそうだったので、それについてつらつらと書いていきます。
+
+<LinkCard url="https://www.shinchosha.co.jp/book/103542/" />
+
+## スクロールしているあいだに何があったか
+
+中動態は、古典ギリシア語などにあった文法の形です。いまの私たちは「する（能動態）」と「される（受動態）」で考えがちですが、もともとは能動態と中動態が対になっていたそうです。國分が紹介している言語学者のバンヴェニストによると、能動態では、動詞があらわす過程が主語から出て、主語の外で完結します。中動態では、主語自身がその過程の内側にいます。<Cite id="kokubun-inside-outside" />たとえば「眠る」ということについて考えてみると、眠るとき私は眠りの外から何かをしているわけではなく、眠りの中にいてそのあいだに自分の状態も変わっていきます。
+
+<VoiceDiagram />
+
+國分は著者インタビューで、依存症のある人が周りから「意志が弱い」と思われ、自分でも自分を責め続けている、と話しています。<Cite id="kokubun-interview" />本には、授業中に居眠りしている生徒を先生が注意する例も出てきます。でもその生徒が、毎晩アルバイトをしないと暮らしていけない事情を抱えていると知ると、先生は叱るのをやめます。「本人がやったことだから」で話を終えてしまうと、そこに至るまでに何があったかが見えなくなって、全部が本人の性格のせいになってしまいます。SNSを見続けて「意志が弱いな」と自分を責めるときも同じです。疲れていたとか、面白そうな投稿が次々に出てきたとか、ページに内にここまでみたいな区切りがなかったとか、そこに至るまでの事情が見えなくなっているのかもしれません。
+
+冒頭の昼休みを振り返ると、SNSを開いたときはなにか情報がないか軽く眺めたら、残りの時間は別のことに使うつもだったとします。でも見ているうちに面白そうな投稿が目に入って、続きが気になって、それを何度か繰り返す。そのあいだに、探しているものも時間の感じ方も変わっていきます。中動態で考えると、「最初のつもりを守れたか」ではなく、「見ているうちに自分がどう変わっていったか」に目を向けられます。
+
+本の中では、スピノザを引用しながら「たしかにわれわれは外部の原因から刺激を受ける。しかし、この外部の原因がそれだけでわれわれを決定するのではない」とも書かれています。外からの刺激は、私たちを直接動かすのではなく、私たちの中で変化（本では「変状」）の過程を始めるきっかけになるという話です。SNSで見かけた投稿も、私を無理やり動かしたわけではありません。私の中で「続きが見たい」が始まるきっかけになった、という感じです。
+
+ただ、その過程がどこで途切れるかには、ページのつくりにも関わっています。無限スクロールだと、いま見ている投稿を読み進めるのも、次のN件を開くのも、同じ指の動きです。SNSについて、無限スクロールの代わりに「もっと見る」ボタンやページ送りのページ案を見てもらった研究では、ページ送りなら「1ページ見たらやめよう」と自分で決められそうという声がありました。一方で、無限スクロールの流れに乗りたいときもあるし、忙しい日はそうじゃないという声もあります。<Cite id="defeat-the-feed" />区切りは、読むのを無理やり止めるものではなく、「まだ続ける？どうする？」と自分に問いかけるタイミングなんだと感じます。
+
+<FeedBoundaryDiagram />
+
+『中動態の世界』には、次の一節があります。
+
+> 完全に自由になれないということは、完全に強制された状態にも陥らないということである。中動態の世界を生きるとはおそらくそういうことだ。われわれは中動態を生きており、ときおり、自由に近づき、ときおり、強制に近づく。
+
+SNSを見ている私も、完全に自由に読んでいるわけでも、ページに無理やり読まされているわけでもなく、その間のどこかにいます。そして区切りがあるか、あとで読める場所があるかで、自由寄りになるか強制寄りになるかが変わってくるように思えます。
+
+<FreedomCoercionDiagram />
+
+区切りがどこにあるかは、ページのつくりで変わります。だとしたら、使う人が「意志が弱い」と自分を責めずに済むように、作る側は何に応答できるのか。ここからはそれについて考えていきます。
+
+## 同じSNSで、何を頼りに読むか
+
+中動態で自分の行動を眺めてみると、自分が何に動かされているのかが見えてきます。たとえば仕事帰りについ甘いものを買ってしまったとき。食べたかったのは確かだけど疲れていたり、コンビニの前を通ったらおいしそうだったり、自分へのご褒美のつもりだったり、理由はいろいろありました。何に動かされて、何に支えられているかは、人によってぜんぜん違います。
+
+ニューロダイバーシティは、脳や神経のはたらき方、認知のあり方には一人ひとり違いがある、ということを指す言葉です。<Cite id="singer" />SNSで言えば、「もっと見る」ボタンや「新しい投稿はここまで」のような区切りがあると閉じやすい人もいれば、読みたい投稿が見つかるまで、操作を挟まずにどんどん見ていきたい人もいます。同じ人でも、その日の忙しさや疲れ具合で変わります。何が助けになるかは人によっても場面によっても違うので、作る側の自分の感覚だけでは決められません。どちらかだけを正解にせず、読みたいものを見つけることと、納得したところでいったん閉じることの両方を、同じページで支えられるといいなと思います。
+
+小児科医で、脳性まひの当事者でもある熊谷晋一郎（以下、熊谷）は、東日本大震災のときの話をしています。職場の5階から逃げようとしたらエレベーターが止まっていて、熊谷にはほかに逃げる手段がなかった。ほかの人は階段やはしごも使えたのにです。熊谷はこの経験から、「自立は、依存先を増やすこと」だと言います。<Cite id="kumagaya" />もちろん、命に関わる場面と、SNSを閉じられるかどうかは比べられるものではありません。ここで言いたいのは、頼れる先が多いほど一つに縛られずに動けるという見方だけです。その見方をSNSに当てはめると、「あとでまた見つけられるか」もいまページを閉じられるかどうかに関わってきます。気になった投稿を「あとで読む」に保存できたり、前回どこまで見たかが分かったりすれば、いま見つけたものを手放さずに閉じられます。閉じるための依存先を、ページの中に増やしておくイメージです。認知や学習に障害のある人に向けたW3Cのガイダンスにも、「Let Users Go Back」（元の場所に戻れるようにする）というパターンがあります。<Cite id="coga-go-back" />
+
+## 区切りをどこに置くか
+
+ここからは、冒頭のSNSに区切りを置くならどこがいいかを考えてみます。
+
+最初は「今日の新着はここまで」のように日付で区切ることを考えたのですが、フォローしている人が多ければ1日分でも膨大になりますし、時差やリポストもあって「今日」の境目そのものがあいまいです。そこで、日付ではなく「前回見たところ」で区切ります。前回までに見た投稿の手前に「新しい投稿はここまで」と出して、それより前の投稿は別の操作で開くようにする。Instagramが2018年に入れた「You're All Caught Up」も、過去48時間の新しい投稿を見終えたところに出るメッセージでした。<Cite id="instagram-caught-up" />Mastodonにも、どこまで読んだかを端末をまたいで残しておく既読マーカーがあります。<Cite id="mastodon-markers" />SNSを閉じる理由を46人に1週間記録してもらった研究でも、アプリ側の理由として「新しい投稿を読み終えた」が挙がっていました。<Cite id="rixen" />
+
+ただ、この区切りが生かせるのは、フォローしている人の投稿が時系列で並ぶ場合だけです。Xでは2025年11月ごろから「フォロー中」のタブもおすすめ順が標準になり<Cite id="x-following-ranked" />、Instagramも2020年に「You're All Caught Up」のあとにおすすめ投稿と広告を出すようになりました。<Cite id="instagram-suggested" />区切りを置くなら、そのあとにおすすめを延々と続けないことまで含めて考える必要があります。
+
+<FeedImplementationDiagram />
+
+そのうえで、区切りをどう使うかは、使う人が選べるようにしておきたいです。続きは「さらにN件表示」を押したときに出す。新しい投稿が多すぎて最後まで見られない日は、「ここまで読んだことにする」で自分で区切りを引ける。操作を挟まずに見ていきたい人には、自動で読み込み続ける表示も選べるようにしておく。どれか一つを正解にするのではなく、その日の状態に合わせて選べることが大事だと思います。
+
+続きを押して出す形にすると、押したあとにどこから読み始めるかも考えておく必要があります。キーボードで操作している人だと、追加された投稿を飛ばして先へ進んでしまうことがあるからです。<Cite id="wcag-focus-order" />押したあとは、追加された投稿から読み進められるようにしておきたいところです。
+
+## どこで区切れたかを一緒に見る
+
+熊谷が関わってきた当事者研究では、困りごとを抱えた本人どうしが集まって、経験を話し合い、分かち合います。<Cite id="kumagaya" />インクルーシブデザインの当事者参画も、作る側が想像だけで決めずに、本人と一緒に確かめていくという意味で、近いところがあると思っています。
+
+なので、もし本当にこのSNSを作るなら、仕様を決める前に、使い方や認知の特性が違う人たちと「いまどんな区切りに助けられているか」を話してみたいです。<Cite id="involving-users" />試作ができたら、「新着だけ読んで閉じる」「気になる投稿が見つかるまで探す」「投稿を開いてから一覧の続きに戻る」といった場面を一緒に試してもらう。読むのをやめた時刻を記録するだけでなく、「どこまで読んだら満足できましたか」「続きを探すとき、何が邪魔でしたか」と聞いてみると、どの区切りが誰の役に立ったのかが見えてくるはずです。
+
+最後に、もう一度『中動態の世界』に戻ります。國分は、意志を根拠にした責任について、こう書いています。
+
+> 応答能力があるし応答するべきであるのに応答しないから誰かが応答させる……。これが「意志によって根拠づけられる責任」の内実である。このようなものを「責任」と呼び続けるのであれば、それは「堕落した責任」でなくて何であろうか
+
+「やめられなかったのは意志が弱いから」と自分を責めるのは、この「堕落した責任」を自分で自分に向けているようなものかもしれません。かといって、「悪いのはページだ」と責める先を変えるだけでは、同じことの繰り返しです。國分自身も、意志の考え方を批判したうえで、それでも責任という考え方を肯定することを次の研究課題に挙げていて<Cite id="kokubun-research" />、その問いは熊谷との共著『〈責任〉の生成』で、中動態と当事者研究を手がかりに掘り下げられています。<Cite id="sekinin" />
+
+SNSを見続けてしまうのは、意志が弱いからだけではなく、そのときの自分の状態やページのつくりが重なった過程の結果です。だから大事なのは、誰が悪いかを決めることではなく、その過程で起きていることに応答すること。どこに区切りがあれば「今日はここまでにしよう」と思えたのかを、使う人と一緒に見ていくことなんだと思います。滞在時間が短くても、見たかったものをひととおり見て、気持ちよく閉じられたなら、そのページはちゃんと役目を果たしています。

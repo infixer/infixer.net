@@ -1,0 +1,14 @@
+---
+// 記事中の図の枠。中身は文字で持たせ、スクリーンリーダーでもそのまま読めるようにする。
+// .post の p / li のスタイルが効かないよう、中身は div / span で組む
+interface Props {
+  caption: string;
+}
+
+const { caption } = Astro.props;
+---
+
+<figure class="rounded-lg border border-neutral-200 bg-neutral-50 p-4 sm:p-6 dark:border-neutral-700 dark:bg-neutral-800/40">
+  <slot />
+  <figcaption class="mt-4 text-sm leading-6 text-neutral-600 dark:text-neutral-300">{caption}</figcaption>
+</figure>

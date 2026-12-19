@@ -1,5 +1,5 @@
 ---
-// 先読みと表示を分けたSNSの画面例と、各部分で何をするか
+// 区切りを残したSNSの画面例と、各部分で何をするか
 import Figure from './Figure.astro';
 
 const item = 'h-6 rounded bg-neutral-200 dark:bg-neutral-700';
@@ -8,42 +8,43 @@ const badge =
 const note = 'flex gap-2 text-sm leading-6 text-neutral-700 dark:text-neutral-300';
 ---
 
-<Figure caption="図4　先読みと表示を分けたSNSの画面例">
+<Figure caption="図4　区切りを残したSNSの画面例">
   <div class="grid items-start gap-6 sm:grid-cols-[minmax(0,15rem)_1fr]">
     <div aria-hidden="true" class="flex flex-col gap-2 rounded-md border border-neutral-300 bg-white p-3 dark:border-neutral-600 dark:bg-neutral-900">
       <span class="text-xs font-bold text-neutral-900 dark:text-neutral-50">ホーム（フォロー中・時系列）</span>
       <span class={item}></span>
       <span class={item}></span>
       <span class={item}></span>
-      <span class="relative border-t-2 border-dashed border-sky-600 pt-2 dark:border-sky-400">
-        <span class:list={[badge, 'absolute -top-3 right-0']}>1</span>
-        <span class="flex items-center gap-2">
-          <span class="flex-1 rounded border-2 border-sky-600 px-2 py-1 text-center text-xs font-bold text-sky-800 dark:border-sky-400 dark:text-sky-200">記事をさらにN件表示</span>
-          <span class={badge}>2</span>
+      <span class="flex items-start gap-2">
+        <span class="flex flex-1 flex-col gap-1">
+          <span class="rounded border-2 border-sky-600 px-2 py-1 text-center text-xs font-bold text-sky-800 dark:border-sky-400 dark:text-sky-200">投稿をさらにN件表示</span>
+          <span class="rounded border border-neutral-400 px-2 py-1 text-center text-xs text-neutral-700 dark:border-neutral-500 dark:text-neutral-200">ここまで読んだことにする</span>
         </span>
+        <span class={badge}>1</span>
       </span>
       <span class="mt-2 flex items-center gap-2">
         <span class="flex-1 border-t border-neutral-300 dark:border-neutral-600"></span>
-        <span class="text-xs text-neutral-600 dark:text-neutral-300">新しい記事はここまで</span>
+        <span class="text-xs text-neutral-600 dark:text-neutral-300">新しい投稿はここまで</span>
         <span class="flex-1 border-t border-neutral-300 dark:border-neutral-600"></span>
+        <span class={badge}>2</span>
       </span>
       <span class="flex items-center justify-between gap-2">
-        <span class="text-xs text-sky-800 underline dark:text-sky-200">さらに前の記事を見る</span>
+        <span class="text-xs text-sky-800 underline dark:text-sky-200">さらに前の投稿を見る</span>
         <span class={badge}>3</span>
       </span>
     </div>
     <div class="flex flex-col gap-3">
       <div class={note}>
         <span aria-hidden="true" class={badge}>1</span>
-        <span><span class="sr-only">1. </span>一覧の下端に近づいたら、次のN件を取得だけしておく（IntersectionObserver）。この時点ではまだ画面に追加しない</span>
+        <span><span class="sr-only">1. </span>続きは押したときに出す。最後まで見られない日は「ここまで読んだことにする」で自分で区切れる</span>
       </div>
       <div class={note}>
         <span aria-hidden="true" class={badge}>2</span>
-        <span><span class="sr-only">2. </span>「記事をさらにN件表示」が押されたら追加する。フォーカスがボタンに残っていれば、追加分の最初の見出しへ移す</span>
+        <span><span class="sr-only">2. </span>前回までに見た投稿の手前に「ここまで」を出す</span>
       </div>
       <div class={note}>
         <span aria-hidden="true" class={badge}>3</span>
-        <span><span class="sr-only">3. </span>前回見たところまで来たら「ここまで」と示す。どこまで読んだかを残しておけば、別の端末でも前回の続きから開ける</span>
+        <span><span class="sr-only">3. </span>それより前の投稿は別の操作で開く</span>
       </div>
     </div>
   </div>
